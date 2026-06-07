@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="提示詞角色資料庫，可依分類選擇角色並檢視原始英文提示詞。"
+    />
+    <title>Prompt Atlas | 提示詞角色資料庫</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="提示詞分類與角色選單">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M12 2.75 20.4 7.5v9L12 21.25 3.6 16.5v-9L12 2.75Z" />
+              <path d="M12 7.2v9.6M7.2 9.85l4.8 2.75 4.8-2.75" />
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow">Prompt Atlas</p>
+            <h1>提示詞角色資料庫</h1>
+          </div>
+        </div>
+
+        <label class="search-box" for="searchInput">
+          <span aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m21 21-4.35-4.35" /><circle cx="11" cy="11" r="7" /></svg>
+          </span>
+          <input id="searchInput" type="search" placeholder="搜尋角色、分類或提示詞" autocomplete="off" />
+        </label>
+
+        <div class="filter-row" aria-label="提示詞型別篩選">
+          <button class="filter-chip is-active" data-type="ALL" type="button">全部</button>
+          <button class="filter-chip" data-type="TEXT" type="button">TEXT</button>
+          <button class="filter-chip" data-type="STRUCTURED" type="button">STRUCTURED</button>
+          <button class="filter-chip" data-type="IMAGE" type="button">IMAGE</button>
+        </div>
+
+        <section class="nav-block category-block" aria-labelledby="categoryTitle">
+          <div class="section-heading">
+            <h2 id="categoryTitle">分類</h2>
+            <span id="totalCount">載入中</span>
+          </div>
+          <div id="categoryList" class="category-list"></div>
+        </section>
+
+        <div
+          id="roleResizeHandle"
+          class="resize-handle"
+          role="separator"
+          aria-label="調整角色清單高度"
+          aria-controls="roleList"
+          aria-orientation="horizontal"
+          tabindex="0"
+        >
+          <span></span>
+        </div>
+
+        <section class="nav-block role-block" aria-labelledby="roleTitle">
+          <div class="section-heading">
+            <h2 id="roleTitle">角色</h2>
+            <span id="resultCount">0</span>
+          </div>
+          <div id="roleList" class="role-list" role="listbox" aria-label="角色清單"></div>
+        </section>
+      </aside>
+
+      <main class="content">
+        <section class="visual-band" aria-label="資料庫概覽">
+          <div class="visual-copy">
+            <p class="eyebrow">Curated Prompt Library</p>
+            <h2>依分類挑選角色，立即取得原始提示詞。</h2>
+          </div>
+          <dl class="metric-strip">
+            <div>
+              <dt>角色</dt>
+              <dd id="metricTotal">-</dd>
+            </div>
+            <div>
+              <dt>分類</dt>
+              <dd id="metricCategories">-</dd>
+            </div>
+            <div>
+              <dt>圖片提示</dt>
+              <dd id="metricImages">-</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section id="detailPanel" class="detail-panel" aria-live="polite">
+          <div class="empty-state">
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 3v18M4.5 7.5h15M4.5 16.5h15" />
+                <path d="M7 3.75h10a2 2 0 0 1 2 2v12.5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5.75a2 2 0 0 1 2-2Z" />
+              </svg>
+            </div>
+            <h2>選擇左側角色</h2>
+            <p>右側會顯示所選角色的原始英文提示詞。</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

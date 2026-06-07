@@ -1,0 +1,10 @@
+{
+  "name": "prompt-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:data": "node scripts/build-data.mjs",
+    "preview": "node scripts/static-server.mjs 4173"
+  }
+}
